@@ -51,6 +51,117 @@ def computeCost(X, y, theta):
 
 ### Gradient Descent
 _repeat to convergence {_  
-![](http://chart.apis.google.com/chart?cht=tx&chl=\theta_j:=\theta_j-\alpha\frac{1}{m}\sum_{i=1}^m\left(h_\theta(x^{(i)})-y^{(i)}\right)x_j^{(i)}) simultaneously update ![](http://chart.apis.google.com/chart?cht=tx&chl=\theta_j) for all j  
-_}_
+![](http://chart.apis.google.com/chart?cht=tx&chl=\theta_j:=\theta_j-\alpha\frac{1}{m}\sum_{i=1}^m\left(h_\theta(x^{(i)})-y^{(i)}\right)x_j^{(i)}\qquad\qquad) simultaneously update ![](http://chart.apis.google.com/chart?cht=tx&chl=\theta_j) for all j  
+_}_  
+```
+def gradientDescent(X, y, theta):
+    """
+    Vectorized code to perform gradient descent to best theta values.
+    Updates theta by taking num_iters gradient steps with learning rate alpha.
 
+    Parameters
+    ----------
+    X : array_like
+        The dataset of shape (m x n+1).
+    
+    y : array_like
+        A vector of shape (m, ) for the values at a given data point.
+    
+    theta : array_like
+        The linear regression parameters. A vector of shape (n+1, )
+    
+    alpha : float
+        The learning rate for gradient descent. 
+    
+    num_iters : int
+        The number of iterations to run gradient descent. 
+    
+    Returns
+    -------
+    best_theta : array_like
+        The learned, "best" linear regression parameters. A vector of shape (n+1, ).
+    
+    J_history : list
+        A python list for the values of the cost function after each iteration. Uses computeCost() to calculate J.
+    """
+
+    m = y.shape[0]     # number of training examples
+    
+    # make a copy of theta, so as to not directly alter initialized values
+    theta = theta.copy()
+    
+    J_history = []
+    
+    for i in range(num_iters):
+        h = np.dot(X, theta)
+        error = h - y
+        delta = (1/m) * np.dot(error.transpose(), X)
+        change = alpha * delta
+        theta -= change.transpose()
+        
+        # save the cost J in every iteration
+        J_history.append(computeCost(X, y, theta))
+    
+    return theta, J_history
+```
+* Selecting alpha   
+```
+alpha = [.001, .003, .01, .03, .1, .3]
+
+n = X.shape[1]    # number features 
+num_iters = 50
+
+for num in alpha:
+    # conduct gradient descent using gradientDescent()
+    best_theta, J_history = gradientDescent(X=X, y=y, theta=np.zeros((n)), alpha=num, num_iters=num_iters)    # <- using feat. normalized X
+
+    # DEBUGGING; plots curve of cost vs. number iterations using J_history values
+    plt.plot(range(num_iters), J_history, '-', label=num)
+    plt.xlabel("# iterations")
+    plt.ylabel("Cost (J)")
+    plt.legend()
+```
+
+* Feature Normalization Example (mean normalization)  
+**After** performing feature normalization, reassign x_0 values (vector of 1's) and normalized values to X:
+```
+    m = X.shape[0]
+    X = np.concatenate(np.ones(m), X_norm, axis=1)
+```
+```
+def featureNormalize(X):
+    """
+    Vectorized code performs mean normalization, (x-mu)/s, on the features in X. Returns a normalized version of X where
+    the mean value of each feature is 0 and the standard deviation is 1.
+    
+    Parameters
+    ----------
+    X : array_like
+        The dataset of shape (m x n).
+    
+    Returns
+    -------
+    X_norm : array_like
+        The normalized dataset of shape (m x n).
+    
+    mu : array_like
+        A vector of shape (n, ) for the mean values of each feature.
+
+    sigma : array_like
+        A vector of of shape (n, ) for standard deviation values of each feature.
+    """
+
+    X_norm = X.copy()    # make a copy of X to avoid directly altering original data
+
+    mu = np.mean(X_norm, axis=0)     # average the rows of each column
+    sigma = np.std(X_norm, axis=0)  
+
+    m = X_norm.shape[0]
+
+    full_mu = np.outer(mu, np.ones((1, m))).transpose()        
+    full_sigma = np.outer(sigma, np.ones((1, m))).transpose()
+
+    X_norm = np.divide((X_norm - full_mu), full_sigma)
+    
+    return X_norm, mu, sigma
+```
