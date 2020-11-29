@@ -1,1 +1,1 @@
-Welcome to the ml-coursera-python-assignments cheatsheet/wiki!
+Welcome to the ml-coursera-python-assignments wiki!
