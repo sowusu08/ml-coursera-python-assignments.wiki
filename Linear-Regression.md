@@ -165,3 +165,65 @@ def featureNormalize(X):
     
     return X_norm, mu, sigma
 ```
+<br>
+
+### Normal Equation 
+_Analytically solve for best theta values for linear reg_  
+![](http://chart.apis.google.com/chart?cht=tx&chl=\theta=\left(X^TX\right)^{-1}X^Ty)  
+```
+def normalEqn(X, y):
+    """
+    Vectorized code computes the closed-form solution to linear regression using the normal equations.
+    
+    Parameters
+    ----------
+    X : array_like
+        The dataset of shape (m x n+1).
+    
+    y : array_like
+        The value at each data point. A vector of shape (m, ).
+    
+    Returns
+    -------
+    theta : array_like
+        Estimated linear regression parameters. A vector of shape (n+1, ).
+    
+    """
+    theta = np.zeros(X.shape[1])
+    
+    theta += np.dot(np.linalg.pinv(np.dot(X.transpose(), X)), np.dot(X.transpose(), y))
+    
+    return theta
+```
+<br>
+
+### Plotting h(x) regression line
+```
+# plot data points
+plt.plot(x, y)
+
+# plot regression line
+plt.plot(X[:, 1], np.dot(X, theta), '-')     # np.dot(X, theta) => h(x); input data is X[:, 1]; don't include feature0 here
+plt.legend(['Training data', 'Linear regression'])  
+
+pyplot.show()
+```
+<br>
+
+### Make predictions using h(x)
+Recall ![](http://chart.apis.google.com/chart?cht=tx&chl=h_\theta(x)=\theta_0x_0+\theta_1x_1+...+\theta_nx_n)  
+* without normalization 
+```
+Input = [1, x_1, x_2, ...]      # <- where 1, x_1, ... are input values for feature0, feature1, ... 
+
+y_hat = np.dot(Input, theta)    # <- where theta is vector [theta_0, theta_1, theta_2, ...]
+```  
+* with normalization example (mean normalization)
+```
+prenormInput = [x_1, x_2, ...]
+postnormInput = np.divide((prenormInput - mu), sigma)   # <- where mu and sigma are vectors returned by featureNormalize()
+
+Input = np.append([1], postnormInput)                   # <- append normalized inputs to 1
+
+y_hat =  np.dot(Input, theta)
+``` 
