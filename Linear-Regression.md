@@ -1,6 +1,4 @@
-# Linear Regression
-
-## Convert df to array
+# Convert df to array
 ```
     import pandas as pd
     data_array = pd.DataFrame.to_numpy(data)    # <- where data is pandas DataFrame
@@ -12,7 +10,7 @@ After assigning X and y ensure that both are of type 'float'
 ```
 <br>
 
-## Mean Squared Error Cost Function
+# Mean Squared Error Cost Function
 ![](http://chart.apis.google.com/chart?cht=tx&chl=J(\theta)=\frac{1}{2m}\sum_{i=1}^m\left(h_{\theta}(x^{(i)})-y^{(i)}\right)^2)
 ```
 def computeCost(X, y, theta):
@@ -49,7 +47,7 @@ def computeCost(X, y, theta):
 ```
 <br>
 
-## Gradient Descent
+# Gradient Descent
 _repeat to convergence {_  
 ![](http://chart.apis.google.com/chart?cht=tx&chl=\theta_j:=\theta_j-\alpha\frac{1}{m}\sum_{i=1}^m\left(h_\theta(x^{(i)})-y^{(i)}\right)x_j^{(i)}\qquad\qquad) simultaneously update ![](http://chart.apis.google.com/chart?cht=tx&chl=\theta_j) for all j  
 _}_  
@@ -104,7 +102,7 @@ def gradientDescent(X, y, theta):
     
     return theta, J_history
 ```
-* ### Selecting alpha   
+* ## selecting alpha   
 ```
 alpha = [.001, .003, .01, .03, .1, .3]
 
@@ -122,7 +120,7 @@ for num in alpha:
     plt.legend()
 ```
 
-* ### Feature Normalization Example (mean normalization)  
+* ## feature normalization example (mean normalization)  
 **After** performing feature normalization, reassign x_0 values (vector of 1's) and normalized values to X:
 ```
     m = X.shape[0]
@@ -167,7 +165,7 @@ def featureNormalize(X):
 ```
 <br>
 
-## Normal Equation 
+# Normal Equation 
 _Analytically solve for best theta values for linear reg_  
 ![](http://chart.apis.google.com/chart?cht=tx&chl=\theta=\left(X^TX\right)^{-1}X^Ty)  
 ```
@@ -197,7 +195,7 @@ def normalEqn(X, y):
 ```
 <br>
 
-## Plotting h(x) regression line
+# Plotting h(x) regression line
 ```
 # plot data points
 plt.plot(x, y)
@@ -210,16 +208,16 @@ pyplot.show()
 ```
 <br>
 
-## Make predictions using h(x)
+# Make predictions using h(x)
 Recall ![](http://chart.apis.google.com/chart?cht=tx&chl=h_\theta(x)=\theta_0x_0+\theta_1x_1+...+\theta_nx_n) 
  
-* ### without normalization 
+* ## without normalization 
 ```
 Input = [1, x_1, x_2, ...]      # <- where 1, x_1, ... are input values for feature0, feature1, ... 
 
 y_hat = np.dot(Input, theta)    # <- where theta is vector [theta_0, theta_1, theta_2, ...]
 ```  
-* ### with normalization example (mean normalization)
+* ## with normalization example (mean normalization)
 ```
 prenormInput = [x_1, x_2, ...]
 postnormInput = np.divide((prenormInput - mu), sigma)   # <- where mu and sigma are vectors returned by featureNormalize()
